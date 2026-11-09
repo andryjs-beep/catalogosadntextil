@@ -8,6 +8,7 @@ import { WhatsAppButton } from './WhatsAppButton';
 import { CountdownTimer } from './CountdownTimer';
 import { ProductGallery } from './ProductGallery';
 import { SizeSelector } from './SizeSelector';
+import { SizeGuideModal } from './SizeGuideModal';
 import { StickyFooterCTA } from './StickyFooterCTA';
 import { TermsAndConditions } from './TermsAndConditions';
 import { TestimonialSection } from './TestimonialSection';
@@ -134,6 +135,79 @@ export function LandingPageLayout({
                     </div>
                 </section>
             )}
+
+            {/* Ficha de Calidad & Guía de Medidas (Opción A) */}
+            {(() => {
+                const details = tenantCollection.collectionId?.resellerDetails;
+                if (!details || (!details.adultSizes && !details.material && !details.sizeGuideDama && !details.sizeGuideCaballero && !details.sizeGuideNinos)) {
+                    return null;
+                }
+                return (
+                    <section className="py-8 px-4 bg-slate-50/70 border-b border-slate-100">
+                        <div className="container mx-auto max-w-4xl">
+                            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                                <h3 className="text-xs font-black uppercase tracking-[0.2em] mb-4 text-slate-800 flex items-center gap-2">
+                                    <span>✦</span> Especificaciones y Tallas
+                                </h3>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    {details.adultSizes && (
+                                        <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                                👔 Tallas Adulto
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {details.adultSizes}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {details.kidsSizes && (
+                                        <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 block mb-1">
+                                                👶 Tallas Niños
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {details.kidsSizes}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {details.material && (
+                                        <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                                🧵 Tela / Calidad
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {details.material}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {details.printMethod && (
+                                        <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                                🎨 Estampado
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {details.printMethod}
+                                            </span>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Botón Modal para Ver Guía de Medidas con Imagen */}
+                                {(details.sizeGuideDama || details.sizeGuideCaballero || details.sizeGuideNinos) && (
+                                    <div className="mt-4">
+                                        <SizeGuideModal
+                                            damaImage={details.sizeGuideDama}
+                                            caballeroImage={details.sizeGuideCaballero}
+                                            ninosImage={details.sizeGuideNinos}
+                                            primaryColor={tenant.branding?.primaryColor || '#25D366'}
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+                );
+            })()}
 
             {/* Product Gallery Section - PRIORIDAD 2026: Ver catálogo inmediatamente */}
             {(tenant.branding?.showProducts !== false) && products.length > 0 && !isSingleProduct && (

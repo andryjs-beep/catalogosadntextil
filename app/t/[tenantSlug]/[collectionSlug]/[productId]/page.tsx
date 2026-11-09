@@ -10,6 +10,7 @@ import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import { ArrowLeft, CheckCircle, MapPin, ExternalLink } from 'lucide-react';
 import { LandingPageLayout } from '@/components/LandingPageLayout';
+import { SizeGuideModal } from '@/components/SizeGuideModal';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAbsoluteImageUrl } from '@/lib/utils/metadata';
@@ -38,6 +39,18 @@ interface CollectionData {
     name: string;
     slug: string;
     productIds: Array<{ toString(): string }>;
+    resellerDetails?: {
+        enabled?: boolean;
+        adultSizes?: string;
+        kidsSizes?: string;
+        material?: string;
+        printMethod?: string;
+        delivery?: string;
+        extraNote?: string;
+        sizeGuideDama?: string;
+        sizeGuideCaballero?: string;
+        sizeGuideNinos?: string;
+    };
 }
 
 interface ProductData {
@@ -421,6 +434,67 @@ export default async function ProductDetailPage({
                                         </li>
                                     ))}
                                 </ul>
+                            </div>
+                        )}
+
+                        {/* Ficha de Calidad & Tallas de la Colección */}
+                        {collection.resellerDetails && (collection.resellerDetails.adultSizes || collection.resellerDetails.material || collection.resellerDetails.sizeGuideDama || collection.resellerDetails.sizeGuideCaballero || collection.resellerDetails.sizeGuideNinos) && (
+                            <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/60 shadow-xs max-w-2xl mx-auto w-full">
+                                <h3 className="text-xs font-black uppercase tracking-[0.2em] mb-4 text-slate-800 flex items-center gap-2">
+                                    <span>✦</span> Especificaciones y Tallas
+                                </h3>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    {collection.resellerDetails.adultSizes && (
+                                        <div className="bg-white rounded-2xl p-3.5 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                                👔 Tallas Adulto
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {collection.resellerDetails.adultSizes}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {collection.resellerDetails.kidsSizes && (
+                                        <div className="bg-white rounded-2xl p-3.5 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 block mb-1">
+                                                👶 Tallas Niños
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {collection.resellerDetails.kidsSizes}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {collection.resellerDetails.material && (
+                                        <div className="bg-white rounded-2xl p-3.5 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                                🧵 Tela / Calidad
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {collection.resellerDetails.material}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {collection.resellerDetails.printMethod && (
+                                        <div className="bg-white rounded-2xl p-3.5 border border-slate-100">
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                                🎨 Estampado
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-800">
+                                                {collection.resellerDetails.printMethod}
+                                            </span>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Botón Modal para Ver Guía de Medidas con Imagen */}
+                                {(collection.resellerDetails.sizeGuideDama || collection.resellerDetails.sizeGuideCaballero || collection.resellerDetails.sizeGuideNinos) && (
+                                    <SizeGuideModal
+                                        damaImage={collection.resellerDetails.sizeGuideDama}
+                                        caballeroImage={collection.resellerDetails.sizeGuideCaballero}
+                                        ninosImage={collection.resellerDetails.sizeGuideNinos}
+                                        primaryColor={tenant.branding?.primaryColor || '#25D366'}
+                                    />
+                                )}
                             </div>
                         )}
 
