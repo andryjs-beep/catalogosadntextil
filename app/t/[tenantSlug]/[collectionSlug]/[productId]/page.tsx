@@ -50,6 +50,7 @@ interface CollectionData {
         sizeGuideDama?: string;
         sizeGuideCaballero?: string;
         sizeGuideNinos?: string;
+        sizeGuideOversizeDama?: string;
     };
 }
 
