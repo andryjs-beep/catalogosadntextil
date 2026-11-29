@@ -139,7 +139,7 @@ export function LandingPageLayout({
             {/* Ficha de Calidad & Guía de Medidas (Opción A) */}
             {(() => {
                 const details = tenantCollection.collectionId?.resellerDetails;
-                if (!details || (!details.adultSizes && !details.material && !details.sizeGuideDama && !details.sizeGuideCaballero && !details.sizeGuideNinos)) {
+                if (!details || (!details.adultSizes && !details.material && !details.sizeGuideDama && !details.sizeGuideCaballero && !details.sizeGuideNinos && !details.sizeGuideOversizeDama)) {
                     return null;
                 }
                 return (
@@ -193,10 +193,11 @@ export function LandingPageLayout({
                                 </div>
 
                                 {/* Botón Modal para Ver Guía de Medidas con Imagen */}
-                                {(details.sizeGuideDama || details.sizeGuideCaballero || details.sizeGuideNinos) && (
+                                {(details.sizeGuideDama || details.sizeGuideCaballero || details.sizeGuideNinos || details.sizeGuideOversizeDama) && (
                                     <div className="mt-4">
                                         <SizeGuideModal
                                             damaImage={details.sizeGuideDama}
+                                            oversizeDamaImage={details.sizeGuideOversizeDama}
                                             caballeroImage={details.sizeGuideCaballero}
                                             ninosImage={details.sizeGuideNinos}
                                             primaryColor={tenant.branding?.primaryColor || '#25D366'}

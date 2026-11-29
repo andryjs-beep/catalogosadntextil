@@ -50,6 +50,7 @@ interface Collection {
         sizeGuideDama?: string;
         sizeGuideCaballero?: string;
         sizeGuideNinos?: string;
+        sizeGuideOversizeDama?: string;
     };
     createdAt: string;
 }
@@ -69,6 +70,7 @@ export default function CollectionsPage() {
     const [editingCollection, setEditingCollection] = useState<Collection | null>(null);
     const [coverImage, setCoverImage] = useState('');
     const [sizeGuideDama, setSizeGuideDama] = useState('');
+    const [sizeGuideOversizeDama, setSizeGuideOversizeDama] = useState('');
     const [sizeGuideCaballero, setSizeGuideCaballero] = useState('');
     const [sizeGuideNinos, setSizeGuideNinos] = useState('');
     const [uploadingGuide, setUploadingGuide] = useState<string | null>(null);
@@ -127,7 +129,7 @@ export default function CollectionsPage() {
         fetchProducts();
     }, [fetchCollections, fetchProducts]);
 
-    const handleGuideUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: 'dama' | 'caballero' | 'ninos') => {
+    const handleGuideUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: 'dama' | 'oversizeDama' | 'caballero' | 'ninos') => {
         const file = e.target.files?.[0];
         if (!file) return;
 
@@ -146,6 +148,9 @@ export default function CollectionsPage() {
                 if (type === 'dama') {
                     setSizeGuideDama(url);
                     form.setValue('resellerDetails.sizeGuideDama', url);
+                } else if (type === 'oversizeDama') {
+                    setSizeGuideOversizeDama(url);
+                    form.setValue('resellerDetails.sizeGuideOversizeDama', url);
                 } else if (type === 'caballero') {
                     setSizeGuideCaballero(url);
                     form.setValue('resellerDetails.sizeGuideCaballero', url);
@@ -209,12 +214,14 @@ export default function CollectionsPage() {
                     delivery: collection.resellerDetails?.delivery || '',
                     extraNote: collection.resellerDetails?.extraNote || '',
                     sizeGuideDama: collection.resellerDetails?.sizeGuideDama || '',
+                    sizeGuideOversizeDama: collection.resellerDetails?.sizeGuideOversizeDama || '',
                     sizeGuideCaballero: collection.resellerDetails?.sizeGuideCaballero || '',
                     sizeGuideNinos: collection.resellerDetails?.sizeGuideNinos || '',
                 },
             });
             setCoverImage(collection.coverImage);
             setSizeGuideDama(collection.resellerDetails?.sizeGuideDama || '');
+            setSizeGuideOversizeDama(collection.resellerDetails?.sizeGuideOversizeDama || '');
             setSizeGuideCaballero(collection.resellerDetails?.sizeGuideCaballero || '');
             setSizeGuideNinos(collection.resellerDetails?.sizeGuideNinos || '');
             // Preservar el orden de productIds tal como está guardado
@@ -236,11 +243,13 @@ export default function CollectionsPage() {
                     delivery: '',
                     extraNote: '',
                     sizeGuideDama: '',
+                    sizeGuideOversizeDama: '',
                     sizeGuideCaballero: '',
                     sizeGuideNinos: '',
                 },
             });
             setSizeGuideDama('');
+            setSizeGuideOversizeDama('');
             setSizeGuideCaballero('');
             setSizeGuideNinos('');
             setCoverImage('');
@@ -255,6 +264,7 @@ export default function CollectionsPage() {
         form.reset();
         setCoverImage('');
         setSizeGuideDama('');
+        setSizeGuideOversizeDama('');
         setSizeGuideCaballero('');
         setSizeGuideNinos('');
         setSelectedProducts([]);
@@ -632,7 +642,7 @@ export default function CollectionsPage() {
                                 <span className="text-[11px] font-bold text-slate-700 block mb-2">
                                     📏 Imágenes con Tabla de Medidas (Aparecen al tocar &ldquo;Ver Guía de Medidas&rdquo;):
                                 </span>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
                                     {/* Dama */}
                                     <div className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200">
                                         {sizeGuideDama ? (
@@ -654,6 +664,31 @@ export default function CollectionsPage() {
                                             <label className="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer">
                                                 {uploadingGuide === 'dama' ? 'Subiendo...' : (sizeGuideDama ? 'Cambiar' : '+ Subir')}
                                                 <input type="file" accept="image/*" className="hidden" onChange={(e) => handleGuideUpload(e, 'dama')} disabled={uploadingGuide === 'dama'} />
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    {/* Oversize Dama */}
+                                    <div className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200">
+                                        {sizeGuideOversizeDama ? (
+                                            <div className="relative group">
+                                                <Image src={sizeGuideOversizeDama} alt="Oversize Dama" width={32} height={32} unoptimized className="h-8 w-8 object-cover rounded-md border" />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => { setSizeGuideOversizeDama(''); form.setValue('resellerDetails.sizeGuideOversizeDama', ''); }}
+                                                    className="absolute -top-1.5 -right-1.5 bg-red-500 text-white rounded-full p-0.5 text-[8px]"
+                                                >
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <span className="text-base">👗</span>
+                                        )}
+                                        <div className="flex-1 min-w-0">
+                                            <span className="text-[10px] font-bold text-slate-700 block truncate">Medidas Oversize Dama</span>
+                                            <label className="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer">
+                                                {uploadingGuide === 'oversizeDama' ? 'Subiendo...' : (sizeGuideOversizeDama ? 'Cambiar' : '+ Subir')}
+                                                <input type="file" accept="image/*" className="hidden" onChange={(e) => handleGuideUpload(e, 'oversizeDama')} disabled={uploadingGuide === 'oversizeDama'} />
                                             </label>
                                         </div>
                                     </div>

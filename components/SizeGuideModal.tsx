@@ -15,6 +15,7 @@ interface SizeGuideModalProps {
     damaImage?: string;
     caballeroImage?: string;
     ninosImage?: string;
+    oversizeDamaImage?: string;
     primaryColor?: string;
 }
 
@@ -22,15 +23,19 @@ export function SizeGuideModal({
     damaImage,
     caballeroImage,
     ninosImage,
+    oversizeDamaImage,
     primaryColor = '#4f46e5',
 }: SizeGuideModalProps) {
     const [open, setOpen] = useState(false);
 
     // Determinar qué pestañas están disponibles
-    const tabs: Array<{ id: 'dama' | 'caballero' | 'ninos'; label: string; icon: string; image?: string }> = [];
+    const tabs: Array<{ id: 'dama' | 'oversizeDama' | 'caballero' | 'ninos'; label: string; icon: string; image?: string }> = [];
 
     if (damaImage) {
         tabs.push({ id: 'dama', label: 'Dama', icon: '👚', image: damaImage });
+    }
+    if (oversizeDamaImage) {
+        tabs.push({ id: 'oversizeDama', label: 'Oversize Dama', icon: '👗', image: oversizeDamaImage });
     }
     if (caballeroImage) {
         tabs.push({ id: 'caballero', label: 'Caballero', icon: '👕', image: caballeroImage });
@@ -42,7 +47,7 @@ export function SizeGuideModal({
     // Si no hay ninguna imagen subida, no renderizar nada
     if (tabs.length === 0) return null;
 
-    const [activeTab, setActiveTab] = useState<'dama' | 'caballero' | 'ninos'>(tabs[0].id);
+    const [activeTab, setActiveTab] = useState<'dama' | 'oversizeDama' | 'caballero' | 'ninos'>(tabs[0].id);
     const currentTab = tabs.find((t) => t.id === activeTab) || tabs[0];
 
     return (

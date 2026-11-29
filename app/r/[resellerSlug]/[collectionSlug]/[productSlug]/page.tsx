@@ -326,9 +326,10 @@ export default async function ResellerProductPage({
                                 </div>
 
                                 {/* Botón Modal para Ver Guía de Medidas con Imagen */}
-                                {((collection as any).resellerDetails.sizeGuideDama || (collection as any).resellerDetails.sizeGuideCaballero || (collection as any).resellerDetails.sizeGuideNinos) && (
+                                {((collection as any).resellerDetails.sizeGuideDama || (collection as any).resellerDetails.sizeGuideCaballero || (collection as any).resellerDetails.sizeGuideNinos || (collection as any).resellerDetails.sizeGuideOversizeDama) && (
                                     <SizeGuideModal
                                         damaImage={(collection as any).resellerDetails.sizeGuideDama}
+                                        oversizeDamaImage={(collection as any).resellerDetails.sizeGuideOversizeDama}
                                         caballeroImage={(collection as any).resellerDetails.sizeGuideCaballero}
                                         ninosImage={(collection as any).resellerDetails.sizeGuideNinos}
                                         primaryColor={primaryColor}

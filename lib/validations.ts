@@ -35,6 +35,7 @@ export const resellerDetailsSchema = z.object({
     sizeGuideDama: z.string().default(''),
     sizeGuideCaballero: z.string().default(''),
     sizeGuideNinos: z.string().default(''),
+    sizeGuideOversizeDama: z.string().default(''),
 }).optional();
 
 export const collectionSchema = z.object({

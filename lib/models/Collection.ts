@@ -15,6 +15,7 @@ export interface IResellerDetails {
     sizeGuideDama?: string;
     sizeGuideCaballero?: string;
     sizeGuideNinos?: string;
+    sizeGuideOversizeDama?: string;
 }
 
 export interface ICollection extends Document {
@@ -73,6 +74,7 @@ const CollectionSchema = new Schema<ICollection>(
             sizeGuideDama: { type: String, default: '' },
             sizeGuideCaballero: { type: String, default: '' },
             sizeGuideNinos: { type: String, default: '' },
+            sizeGuideOversizeDama: { type: String, default: '' },
         },
     },
     {
